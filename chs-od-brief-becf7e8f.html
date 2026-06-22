@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>od体育 · 简明访问指南与场景介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f9fc;
+            color: #153e4d;
+            line-height: 1.6;
+            padding: 0 1rem;
+        }
+
+        a {
+            color: #0f766e;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(15, 118, 110, 0.2);
+            transition: border-color 0.2s;
+        }
+
+        a:hover {
+            border-bottom-color: #0f766e;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.6rem 0 3rem;
+        }
+
+        /* 顶部导航 */
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 0.8rem 0 1.2rem;
+            border-bottom: 1px solid #d5e7ed;
+            margin-bottom: 2rem;
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 1.35rem;
+            letter-spacing: 0.01em;
+            color: #0b5b63;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-logo span {
+            display: inline-block;
+            background: #0f766e;
+            width: 8px;
+            height: 8px;
+            border-radius: 12px;
+            margin-right: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.6rem;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #266f7a;
+            border-bottom: none;
+            padding-bottom: 2px;
+        }
+
+        .nav-links a:hover {
+            border-bottom: 1px solid #0f766e;
+        }
+
+        /* hero / 简明指南 */
+        .hero {
+            background: linear-gradient(145deg, #e7f3f2 0%, #d7ece9 100%);
+            border-radius: 28px;
+            padding: 2rem 2rem 2.2rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 6px 14px rgba(15, 118, 110, 0.06);
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #0b4850;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero p {
+            max-width: 680px;
+            color: #1b4a52;
+            font-size: 1.05rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: #ecfaf7;
+            color: #0f6b63;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.6rem;
+        }
+
+        /* 核心介绍卡片 (网格) */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 2.4rem 0 2.8rem;
+        }
+
+        .intro-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.6rem 1.5rem;
+            box-shadow: 0 4px 10px rgba(12, 90, 84, 0.04);
+            border: 1px solid #dcebea;
+            transition: box-shadow 0.2s;
+        }
+
+        .intro-card:hover {
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.06);
+        }
+
+        .intro-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0b5b63;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .intro-card h3::before {
+            content: "●";
+            color: #14a89b;
+            font-size: 1rem;
+            margin-right: 2px;
+        }
+
+        .intro-card p {
+            color: #1d4952;
+            font-size: 0.98rem;
+        }
+
+        /* 三个场景模块 (卡片网格) */
+        .scenes {
+            margin: 2.8rem 0;
+        }
+
+        .scenes h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0b4850;
+            margin-bottom: 1.4rem;
+            border-left: 5px solid #0f766e;
+            padding-left: 1rem;
+        }
+
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.3rem;
+        }
+
+        .scene-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.4rem 1.2rem 1.6rem;
+            border: 1px solid #d4e5e4;
+            box-shadow: 0 2px 6px rgba(12, 90, 84, 0.02);
+        }
+
+        .scene-card .icon {
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .scene-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #11555d;
+            margin: 0.3rem 0 0.5rem;
+        }
+
+        .scene-card p {
+            color: #2a4b52;
+            font-size: 0.94rem;
+        }
+
+        /* 常见说明 (FAQ 摘要) */
+        .faq-summary {
+            background: #f1f8f6;
+            border-radius: 24px;
+            padding: 1.8rem 1.8rem 2rem;
+            margin: 2.2rem 0 2rem;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0b4850;
+            margin-bottom: 1.2rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #d4e3e1;
+            padding: 0.8rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: #155962;
+            margin-bottom: 0.2rem;
+            font-size: 0.98rem;
+            display: flex;
+            gap: 8px;
+        }
+
+        .faq-question::before {
+            content: "▹";
+            color: #0f766e;
+        }
+
+        .faq-answer {
+            color: #2a4d55;
+            font-size: 0.93rem;
+            padding-left: 1.2rem;
+        }
+
+        .faq-answer a {
+            font-weight: 500;
+        }
+
+        .access-note {
+            background: #ffffffd9;
+            border-radius: 20px;
+            padding: 1.2rem 1.6rem;
+            margin: 1.8rem 0;
+            border: 1px solid #c6dfdb;
+            font-size: 0.95rem;
+            color: #1b4750;
+            backdrop-filter: blur(2px);
+        }
+
+        .access-note strong {
+            color: #0c5d56;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            margin: 2.8rem 0 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #d0e2e0;
+            font-size: 0.85rem;
+            color: #3e6b72;
+        }
+
+        /* 移动端优化 */
+        @media (min-width: 600px) {
+            .intro-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (min-width: 860px) {
+            .intro-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            body {
+                padding: 0 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .hero {
+                padding: 1.6rem 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .faq-summary {
+                padding: 1.4rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 顶部导航 -->
+    <nav class="nav">
+        <div class="nav-logo">
+            <span></span> od·简明
+        </div>
+        <div class="nav-links">
+            <a href="#intro">介绍</a>
+            <a href="#scenes">场景</a>
+            <a href="#faq">说明</a>
+        </div>
+    </nav>
+
+    <!-- Hero + 简明指南 -->
+    <div class="hero">
+        <h1>访问 od 的简明指南</h1>
+        <p>从基本认知到顺畅访问，这里整理了一些实用视角。无论是了解平台特点还是规划使用方式，都可以从这几个层面入手。</p>
+        <p style="margin-top: 0.6rem;">保持对信息渠道的清晰判断，让每一次浏览都更有方向。</p>
+        <span class="tagline">🔹 知识型 · 轻导航</span>
+    </div>
+
+    <!-- 核心介绍 (网格卡片) 锚点 -->
+    <div id="intro" class="intro-grid">
+        <div class="intro-card">
+            <h3>平台定位</h3>
+            <p><a href="https://chs-od.com">od体育</a> 是一个综合性的运动与休闲内容平台，围绕体育资讯、赛事观察及互动社区构建。侧重信息聚合与用户自主选择。</p>
+        </div>
+        <div class="intro-card">
+            <h3>内容结构</h3>
+            <p>平台设有多个内容分区，涵盖实时动态、深度专题以及用户讨论板块。信息呈现以模块化卡片为主，便于快速检索。</p>
+        </div>
+        <div class="intro-card">
+            <h3>访问特性</h3>
+            <p>站点采用响应式布局，兼容移动端与桌面端。建议保持浏览器为最新版本，以获得稳定的排版与交互体验。</p>
+        </div>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div id="scenes" class="scenes">
+        <h2>三个典型使用场景</h2>
+        <div class="scene-grid">
+            <div class="scene-card">
+                <div class="icon">📱</div>
+                <h4>移动端浏览</h4>
+                <p>通勤或休息时，通过手机快速查阅赛事摘要、排行榜与社区热帖。页面适配小屏，滑动流畅。</p>
+            </div>
+            <div class="scene-card">
+                <div class="icon">🖥️</div>
+                <h4>桌面深度阅读</h4>
+                <p>在电脑上同时打开多个内容标签，对比不同赛项数据或阅读长文分析，多栏布局让信息一目了然。</p>
+            </div>
+            <div class="scene-card">
+                <div class="icon">🧩</div>
+                <h4>信息筛选与收藏</h4>
+                <p>利用平台内置的收藏与分类功能，将感兴趣的专题或讨论串保存下来，方便后续回溯。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 常见说明 FAQ 摘要 -->
+    <div id="faq" class="faq-summary">
+        <h2>常见说明</h2>
+        <div class="faq-item">
+            <div class="faq-question">访问时需要注意什么？</div>
+            <div class="faq-answer">确保网络环境稳定，部分地域可能存在访问限制，可尝试切换网络或使用可靠的工具。直接访问 <a href="https://chs-od.com">od体育</a> 即可进入主站。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">内容更新频率如何？</div>
+            <div class="faq-answer">赛事期间信息更新较快，日常也有专题内容陆续发布。具体节奏视不同板块而定，建议根据个人兴趣订阅或关注。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">是否需要注册账号？</div>
+            <div class="faq-answer">浏览大部分内容无需注册。如需参与互动、收藏或个性化设置，则需创建账号。注册流程简洁，基础信息即可完成。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">移动端体验是否与桌面端一致？</div>
+            <div class="faq-answer">核心功能保持一致，移动端针对触控与小屏做了优化，但部分复杂筛选或对比功能在桌面端更高效。建议根据场景选择设备。</div>
+        </div>
+    </div>
+
+    <!-- 访问提醒 (自然嵌入) -->
+    <div class="access-note">
+        <strong>访问提醒</strong>：作为信息聚合平台，<a href="https://chs-od.com">od体育</a> 提供的内容均来自公开渠道与用户分享，浏览时请注意甄别信息来源的时效性与准确性。平台本身不发布原始赛事数据，所有显示仅供参考。建议结合多方来源进行交叉了解。
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <p>简明指南 · 知识型导航 · 内容持续迭代</p>
+    </div>
+
+</div>
+</body>
+</html>
